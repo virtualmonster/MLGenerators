@@ -9,30 +9,9 @@ resources:
         type: javaClasspath
       - path: /TestServer/src
         type: javaClasspath
-  - name: 'API Driven Order Perf Test.testsuite'
-    type: com.ibm.rational.test.lt.schedule
-    version: 11.0.4.0
-    properties: 
-      description: 'Stages:
-
-	users=20; duration=5 minutes
-
-User Group 1: Group Size 100.0 percent
-
-	Test(s): StartServer,ThroughputSimulation
-
-'
-      name: 'API Driven Order Perf Test'
-      type: com.ibm.rational.test.common.schedule.Schedule
-      uid: A1EE1B7D8EEA5D50F38AB73334383632
-    dependencies: 
-      - path: /TestServer/StartServer.testsuite
-        type: scheduleInvokedTest
-      - path: /TestServer/ThroughputSimulation.testsuite
-        type: scheduleInvokedTest
-  - name: ConstantSimulation.testsuite
+  - name: CurrencyPair.testsuite
     type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
+    version: 11.0.5.0
     properties: 
       features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
       type: com.ibm.rational.test.lt.lttest
@@ -40,74 +19,6 @@ User Group 1: Group Size 100.0 percent
     dependencies: 
       - path: /TestServer/TestServer(3).recsession
         type: testRecsession
-  - name: DelaySimulation.testsuite
-    type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
-    properties: 
-      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
-      type: com.ibm.rational.test.lt.lttest
-      uid: A1EE0ADB192D51C2E632B93931363537
-    dependencies: 
-      - path: /TestServer/.classpath
-        type: testJavaClasspath
-      - path: /TestServer/TestServer(3).recsession
-        type: testRecsession
-      - path: /TestServer/src/customcode/GetDelay.java
-        type: testCustomCode
-  - name: 'Front End Perf Test.testsuite'
-    type: com.ibm.rational.test.lt.schedule
-    version: 11.0.4.0
-    properties: 
-      description: 'Stages:
-
-	users=1; duration=30 seconds
-
-	users=5; duration=4 minutes
-
-	users=50; duration=4 minutes
-
-	users=100; duration=4 minutes
-
-User Group 1: Group Size 100.0 percent
-
-	Test(s): StartServer,DelaySimulation
-
-'
-      name: 'Front End Perf Test'
-      type: com.ibm.rational.test.common.schedule.Schedule
-      uid: A1EE204D913ABB20D780B56236336636
-    dependencies: 
-      - path: /TestServer/DelaySimulation.testsuite
-        type: scheduleInvokedTest
-      - path: /TestServer/StartServer.testsuite
-        type: scheduleInvokedTest
-  - name: 'Guest Microservice Perf Test.testsuite'
-    type: com.ibm.rational.test.lt.schedule
-    version: 11.0.4.0
-    properties: 
-      description: 'Stages:
-
-	users=1; duration=30 seconds
-
-	users=5; duration=4 minutes
-
-	users=50; duration=4 minutes
-
-	users=100; duration=4 minutes
-
-User Group 1: Group Size 100.0 percent
-
-	Test(s): StartServer,LockStepSimulation
-
-'
-      name: 'Guest Microservice Perf Test'
-      type: com.ibm.rational.test.common.schedule.Schedule
-      uid: A1EE2058EB6D6510D780B56236336636
-    dependencies: 
-      - path: /TestServer/LockStepSimulation.testsuite
-        type: scheduleInvokedTest
-      - path: /TestServer/StartServer.testsuite
-        type: scheduleInvokedTest
   - name: LockStep-Example1_1686776775127.stats
     type: com.ibm.rational.test.lt.stats.session
     properties: 
@@ -135,55 +46,20 @@ User Group 1: Group Size 100.0 percent
   - name: LockStep-Example1_1686776775127_perf!localhost.rstats
     type: com.ibm.rational.test.lt.stats.raw
   - name: LockStep-Example1_1686776799328.executiondlr
-  - name: LockStepSimulation.testsuite
+  - name: MultipleCurrencyPair.testsuite
     type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
+    version: 11.0.5.0
     properties: 
       features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
       type: com.ibm.rational.test.lt.lttest
-      uid: A1EE20584052E7B2D780B56236336636
+      uid: A1EE0ADB192D51C2E632B93931363537
     dependencies: 
       - path: /TestServer/.classpath
         type: testJavaClasspath
       - path: /TestServer/TestServer(3).recsession
         type: testRecsession
-      - path: /TestServer/src/customcode/LockStep.java
+      - path: /TestServer/src/customcode/GetDelay.java
         type: testCustomCode
-  - name: MeanStddevSimulation.testsuite
-    type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
-    properties: 
-      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
-      type: com.ibm.rational.test.lt.lttest
-      uid: A1EE1B710BCBE413F38AB73334383632
-    dependencies: 
-      - path: /TestServer/.classpath
-        type: testJavaClasspath
-      - path: /TestServer/TestServer(3).recsession
-        type: testRecsession
-      - path: /TestServer/src/customcode/MeanStddev.java
-        type: testCustomCode
-  - name: 'Mobile API Perf Test.testsuite'
-    type: com.ibm.rational.test.lt.schedule
-    version: 11.0.4.0
-    properties: 
-      description: 'Stages:
-
-	users=20; duration=5 minutes
-
-User Group 1: Group Size 100.0 percent
-
-	Test(s): StartServer,ThroughputSimulation
-
-'
-      name: 'Mobile API Perf Test'
-      type: com.ibm.rational.test.common.schedule.Schedule
-      uid: A1EE1B5A49A63520F38AB73334383632
-    dependencies: 
-      - path: /TestServer/StartServer.testsuite
-        type: scheduleInvokedTest
-      - path: /TestServer/ThroughputSimulation.testsuite
-        type: scheduleInvokedTest
   - name: NonHTTPSch.testsuite
     missing: true
   - name: NonHTTPSch_1688761560962.stats
@@ -204,16 +80,58 @@ User Group 1: Group Size 100.0 percent
   - name: NonHTTPSch_1688761560962_orch!system.rstats
     type: com.ibm.rational.test.lt.stats.raw
   - name: NonHTTPSch_1688761586752.executiondlr
-  - name: NonHttp.testsuite
+  - name: PaymentPerfTest1.testsuite
     type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
+    version: 11.0.5.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1EE20584052E7B2D780B56236336636
+    dependencies: 
+      - path: /TestServer/.classpath
+        type: testJavaClasspath
+      - path: /TestServer/TestServer(3).recsession
+        type: testRecsession
+      - path: /TestServer/src/customcode/LockStep.java
+        type: testCustomCode
+  - name: PaymentUserLoad2.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 11.0.5.0
     properties: 
       features: com.ibm.rational.test.lt.feature.lt
       type: com.ibm.rational.test.lt.lttest
       uid: A1EE1D04014BE5D0E7BFB16566663533
+  - name: PaymentsSOAKTest.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 11.0.5.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1EE1B710BCBE413F38AB73334383632
+    dependencies: 
+      - path: /TestServer/.classpath
+        type: testJavaClasspath
+      - path: /TestServer/TestServer(3).recsession
+        type: testRecsession
+      - path: /TestServer/src/customcode/MeanStddev.java
+        type: testCustomCode
+  - name: SingleCurrency.testsuite
+    type: com.ibm.rational.test.lt.test
+    version: 11.0.5.0
+    properties: 
+      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
+      type: com.ibm.rational.test.lt.lttest
+      uid: A1EE15E76414D6B7FE46B26333386439
+    dependencies: 
+      - path: /TestServer/.classpath
+        type: testJavaClasspath
+      - path: /TestServer/TestServer(3).recsession
+        type: testRecsession
+      - path: /TestServer/src/customcode/SimpleThroughputDrop.java
+        type: testCustomCode
   - name: StartServer.testsuite
     type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
+    version: 11.0.5.0
     properties: 
       features: com.ibm.rational.test.lt.feature.lt
       type: com.ibm.rational.test.lt.lttest
@@ -243,7 +161,7 @@ User Group 1: Group Size 100.0 percent
         type: recsessionRecdata
   - name: TestServer.testsuite
     type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
+    version: 11.0.5.0
     properties: 
       features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
       type: com.ibm.rational.test.lt.lttest
@@ -278,47 +196,7 @@ User Group 1: Group Size 100.0 percent
   - name: ThroughputDrop-ConstantUsers-SortDrop-No-Pattern_1688579105036_perf!localhost.rstats
     type: com.ibm.rational.test.lt.stats.raw
   - name: ThroughputDrop-ConstantUsers-SortDrop-No-Pattern_1688579124571.executiondlr
-  - name: ThroughputSimulation.testsuite
-    type: com.ibm.rational.test.lt.test
-    version: 10.5.2.0
-    properties: 
-      features: 'com.ibm.rational.test.lt.feature.lt,com.ibm.rational.test.lt.feature.http'
-      type: com.ibm.rational.test.lt.lttest
-      uid: A1EE15E76414D6B7FE46B26333386439
-    dependencies: 
-      - path: /TestServer/.classpath
-        type: testJavaClasspath
-      - path: /TestServer/TestServer(3).recsession
-        type: testRecsession
-      - path: /TestServer/src/customcode/SimpleThroughputDrop.java
-        type: testCustomCode
   - name: 'User Microservice Perf Test.testsuite'
-    type: com.ibm.rational.test.lt.schedule
-    version: 11.0.4.0
-    properties: 
-      description: 'Stages:
-
-	users=1; duration=30 seconds
-
-	users=5; duration=30 seconds
-
-	users=50; duration=1 minutes
-
-	users=100; duration=1 minutes
-
-User Group 1: Group Size 100.0 percent
-
-	Test(s): StartServer,DelaySimulation
-
-'
-      name: 'User Microservice Perf Test'
-      type: com.ibm.rational.test.common.schedule.Schedule
-      uid: A1EE0ADCB3BEE8A0E632B93931363537
-    dependencies: 
-      - path: /TestServer/DelaySimulation.testsuite
-        type: scheduleInvokedTest
-      - path: /TestServer/StartServer.testsuite
-        type: scheduleInvokedTest
   - name: VerifyTestServer.testsuite
     missing: true
   - name: VerifyTestServer_1681755886628.stats
